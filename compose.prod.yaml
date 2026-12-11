@@ -26,4 +26,9 @@ services:
       APP_URL: https://celloras.com
       KEYCLOAK_ISSUER: https://auth.celloras.com/realms/celloras
       KEYCLOAK_INTERNAL_ISSUER: https://auth.celloras.com/realms/celloras
+      # The Zetaris API key expired on the server; use the bundled published list until it is renewed.
+      CELLORAS_REFERENCE_PROVIDER: published
     ports: !reset []
+  agent-worker:
+    environment:
+      CELLORAS_REFERENCE_PROVIDER: published
