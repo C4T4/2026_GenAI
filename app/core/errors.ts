@@ -21,10 +21,18 @@ export class ResearchConflictError extends Error {
 }
 export function logFailure(event: string, error: unknown) {
   // Do not serialize provider exceptions: they may contain tokens or request bodies.
+  // The class name and a short code (e.g. zetaris_unconfigured, 42P01) are safe and name the cause.
+  const code = (error as { code?: unknown } | null)?.code;
   console.error(
     JSON.stringify({
       event,
       errorType: error instanceof Error ? error.name : "UnknownError",
+      errorClass:
+        error instanceof Error ? error.constructor.name : typeof error,
+      code:
+        typeof code === "string" && /^[\w.-]{1,64}$/.test(code)
+          ? code
+          : undefined,
     }),
   );
 }
